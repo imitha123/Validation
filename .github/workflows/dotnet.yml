@@ -1,4 +1,4 @@
-name: .NET Framework Build
+name: .NET Framework 4.7.2 Build
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: windows-latest   # ✅ MUST be Windows
+    runs-on: windows-latest
 
     steps:
     - name: Checkout code
@@ -16,6 +16,9 @@ jobs:
 
     - name: Setup MSBuild
       uses: microsoft/setup-msbuild@v2
+
+    - name: Setup NuGet
+      uses: NuGet/setup-nuget@v2
 
     - name: Restore NuGet packages
       run: nuget restore Validation/Validation.slnx
